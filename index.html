@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    
+    <!-- Optimize Connection to Google Image Servers -->
+    <link rel="preconnect" href="https://lh3.googleusercontent.com" />
+    
+    <!-- PWA / Mobile Web App Capability -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#f9f9f9">
+
+    <title>提示词画廊 | 云端艺术馆</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%231a1a1a%22/><text x=%2250%25%22 y=%2272%25%22 font-family=%22serif%22 font-size=%2242%22 fill=%22%23Bfa370%22 text-anchor=%22middle%22 font-weight=%22bold%22>集</text></svg>" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Import Noto Serif SC (Artistic) and Inter (Modern UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Cormorant Upright"', '"Noto Serif SC"', 'SimSun', 'Songti SC', 'serif'],
+              sans: ['"Cormorant Upright"', '"Inter"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+              display: ['"Cormorant Upright"', 'serif'],
+            },
+            colors: {
+              museum: {
+                50: '#f9f9f9',
+                100: '#f0f0f0',
+                200: '#e0e0e0',
+                800: '#333333',
+                900: '#1a1a1a',
+                accent: '#a38f6d', // Muted Gold
+                gold: '#Bfa370', // Brighter Gold for specific accents
+              }
+            },
+            boxShadow: {
+              'wall': '0 20px 40px -10px rgba(0, 0, 0, 0.15), 0 10px 20px -10px rgba(0,0,0,0.1)',
+              'wall-hover': '0 30px 60px -12px rgba(0, 0, 0, 0.25)',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.8s ease-out',
+              'slide-up': 'slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(40px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #bbb;
+      }
+      body {
+        background-color: #f9f9f9; /* Clean gallery white/grey */
+        color: #1a1a1a;
+        min-height: 100vh;
+        position: relative;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Subtle Grain Texture */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+        opacity: 0.5;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react/": "https://esm.sh/react@18.2.0/",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "react-dom/": "https://esm.sh/react-dom@18.2.0/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.30.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.263.1?external=react",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs",
+    "papaparse": "https://esm.sh/papaparse@5.4.1",
+    "fuse.js": "https://esm.sh/fuse.js@7.0.0",
+    "framer-motion": "https://esm.sh/framer-motion@11.1.7?external=react,react-dom",
+    "recharts": "https://esm.sh/recharts@2.12.0?external=react,react-dom",
+    "three": "https://esm.sh/three@0.150.1",
+    "@react-three/fiber": "https://esm.sh/@react-three/fiber@8.13.0?external=react,react-dom,three",
+    "@react-three/drei": "https://esm.sh/@react-three/drei@9.70.0?external=react,react-dom,three,@react-three/fiber",
+    "maath": "https://esm.sh/maath@0.10.7?external=three"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "提示词画廊",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "@google/genai": "^1.30.0",
+    "lucide-react": "0.263.1",
+    "xlsx": "latest",
+    "papaparse": "5.4.1",
+    "fuse.js": "7.0.0",
+    "framer-motion": "11.1.7",
+    "recharts": "2.12.0",
+    "three": "0.150.1",
+    "@react-three/fiber": "8.13.0",
+    "@react-three/drei": "9.70.0",
+    "maath": "0.10.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}
